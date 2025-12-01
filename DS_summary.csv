@@ -1,0 +1,41 @@
+Dataset_Summary
+<xarray.Dataset> Size: 59MB
+"Dimensions:                              (Elevation_Count: 1,"
+"                                          Azimuth_Count: 360,"
+"                                          Number_of_Tx_Range_Bins: 632,"
+"                                          Number_of_Range_Bins: 1662,"
+"                                          AngleBufferSize: 10,"
+"                                          Blanking_AngleBufferSize: 0,"
+                                          Filter_Coeff_Len: 8)
+"Dimensions without coordinates: Elevation_Count, Azimuth_Count,"
+"                                Number_of_Tx_Range_Bins, Number_of_Range_Bins,"
+"                                AngleBufferSize, Blanking_AngleBufferSize,"
+                                Filter_Coeff_Len
+Data variables: (12/37)
+"    TxPower_Horizontal                   (Elevation_Count, Azimuth_Count, Number_of_Tx_Range_Bins) float32 910kB ..."
+"    TxPower_Vertical                     (Elevation_Count, Azimuth_Count, Number_of_Tx_Range_Bins) float32 910kB ..."
+"    TxPhase_Horizontal                   (Elevation_Count, Azimuth_Count, Number_of_Tx_Range_Bins) float32 910kB ..."
+"    TxPhase_Vertical                     (Elevation_Count, Azimuth_Count, Number_of_Tx_Range_Bins) float32 910kB ..."
+"    RxPower_Horizontal                   (Elevation_Count, Azimuth_Count, Number_of_Range_Bins) float32 2MB ..."
+"    Uncorrected_Reflectivity_Horizontal  (Elevation_Count, Azimuth_Count, Number_of_Range_Bins) float32 2MB ..."
+    ...                                   ...
+    NumRadials_Info                      (Elevation_Count) int32 4B ...
+    NumGates_Info                        (Elevation_Count) int32 4B ...
+    ServoAngleBuf                        (AngleBufferSize) float32 40B ...
+    BlankingStartAngle                   (Blanking_AngleBufferSize) float32 0B ...
+    BlankingStopAngle                    (Blanking_AngleBufferSize) float32 0B ...
+    Filter_Co-efficents                  (Filter_Coeff_Len) float32 32B ...
+Attributes: (12/271)
+    Title:                                                 Data from SSPA bas...
+    Institution:                                           Jointly owned by I...
+    Comment:                                               Data in this file ...
+    Instrument_name:                                       CDWRIGCAR
+    platform_is_mobile:                                    FALSE
+    location_description:                                  CDWRIGCAR is locat...
+    ...                                                    ...
+    Netcdf_Resolution:                                     150 m
+    Bit_Selection:                                         Float
+    H-Target1_Bite_OnOff:                                  Off
+    H-Target2_Bite_OnOff:                                  Off
+    V-Target1_Bite_OnOff:                                  Off
+    V-Target2_Bite_OnOff:                                  Off

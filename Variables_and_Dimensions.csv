@@ -1,0 +1,38 @@
+Variable,Dimensions,Shape,Data type
+TxPower_Horizontal,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Tx_Range_Bins')","(1, 360, 632)",float32
+TxPower_Vertical,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Tx_Range_Bins')","(1, 360, 632)",float32
+TxPhase_Horizontal,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Tx_Range_Bins')","(1, 360, 632)",float32
+TxPhase_Vertical,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Tx_Range_Bins')","(1, 360, 632)",float32
+RxPower_Horizontal,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Range_Bins')","(1, 360, 1662)",float32
+Uncorrected_Reflectivity_Horizontal,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Range_Bins')","(1, 360, 1662)",float32
+RxPower_Vertical,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Range_Bins')","(1, 360, 1662)",float32
+Uncorrected_Reflectivity_Vertical,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Range_Bins')","(1, 360, 1662)",float32
+Velocity_Horizontal,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Range_Bins')","(1, 360, 1662)",float32
+Velocity_Vertical,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Range_Bins')","(1, 360, 1662)",float32
+ZDR,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Range_Bins')","(1, 360, 1662)",float32
+PHIDP,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Range_Bins')","(1, 360, 1662)",float32
+RHO,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Range_Bins')","(1, 360, 1662)",float32
+SW_Horizontal,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Range_Bins')","(1, 360, 1662)",float32
+SW_Vertical,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Range_Bins')","(1, 360, 1662)",float32
+SQI_Horizontal,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Range_Bins')","(1, 360, 1662)",float32
+SQI_Vertical,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Range_Bins')","(1, 360, 1662)",float32
+Unfiltered_RxPower_Horizontal,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Range_Bins')","(1, 360, 1662)",float32
+Unfiltered_RxPower_Vertical,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Range_Bins')","(1, 360, 1662)",float32
+CCOR_Horizontal,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Range_Bins')","(1, 360, 1662)",float32
+CCOR_Vertical,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Range_Bins')","(1, 360, 1662)",float32
+SIG_Horizontal,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Range_Bins')","(1, 360, 1662)",float32
+SIG_Vertical,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Range_Bins')","(1, 360, 1662)",float32
+LOG_Horizontal,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Range_Bins')","(1, 360, 1662)",float32
+LOG_Vertical,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Range_Bins')","(1, 360, 1662)",float32
+SNR_Horizontal,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Range_Bins')","(1, 360, 1662)",float32
+SNR_Vertical,"('Elevation_Count', 'Azimuth_Count', 'Number_of_Range_Bins')","(1, 360, 1662)",float32
+Time_Info,"('Elevation_Count', 'Azimuth_Count')","(1, 360)",float64
+Elevation_Info,"('Elevation_Count', 'Azimuth_Count')","(1, 360)",float32
+Azimuth_Info,"('Elevation_Count', 'Azimuth_Count')","(1, 360)",float32
+Distance_Info,"('Number_of_Range_Bins',)","(1662,)",float32
+NumRadials_Info,"('Elevation_Count',)","(1,)",int32
+NumGates_Info,"('Elevation_Count',)","(1,)",int32
+ServoAngleBuf,"('AngleBufferSize',)","(10,)",float32
+BlankingStartAngle,"('Blanking_AngleBufferSize',)","(0,)",float32
+BlankingStopAngle,"('Blanking_AngleBufferSize',)","(0,)",float32
+Filter_Co-efficents,"('Filter_Coeff_Len',)","(8,)",float32

@@ -1,0 +1,186 @@
+Script for Variables Extraction
+
+import xarray as xr
+
+# Full path to your NetCDF file
+file_path = r"C:\Users\sdeep\OneDrive\Desktop\IGCAR\DWRIGCAR-Level1A-IGCAR_OPERATIONAL-26-IGCAR_OPERATIONAL_400KM-2025-07-21-045057-ELE-2.0.nc"
+
+# Load dataset
+ds = xr.open_dataset(file_path)
+
+# Convert the dataset into a pandas DataFrame
+df = ds.to_dataframe().reset_index()
+
+# Save to CSV
+csv_path = r"C:\Users\sdeep\OneDrive\Desktop\IGCAR\DWRIGCAR-Level1A-IGCAR_OPERATIONAL-26-IGCAR_OPERATIONAL_400KM-2025-07-21-045057-ELE-2.0.csv"
+df.to_csv(csv_path, index=False)
+
+print("CSV file created at:", csv_path)
+
+------------------------------------------------------------
+
+Script for dimension Extraction
+
+import xarray as xr
+
+file_path = r"C:\Users\sdeep\OneDrive\Desktop\IGCAR\DWRIGCAR-Level1A-IGCAR_OPERATIONAL-26-IGCAR_OPERATIONAL_250KM-2025-07-21-044856-ELE-21.0.nc"
+ds = xr.open_dataset(file_path)
+
+print(ds)
+
+---------------------------------------------
+
+Script for dimension Extraction with csv
+
+import xarray as xr
+import pandas as pd
+from io import StringIO
+import os
+
+# File path
+folder_path = r"C:\Users\sdeep\OneDrive\Desktop\IGCAR"
+file_name = r"DWRIGCAR-Level1A-IGCAR_OPERATIONAL-26-IGCAR_OPERATIONAL_250KM-2025-07-21-044856-ELE-21.0.nc"
+file_path = os.path.join(folder_path, file_name)
+
+# Load NetCDF dataset
+ds = xr.open_dataset(file_path)
+
+# -----------------------------
+# 1. Print dataset structure
+# -----------------------------
+print(ds)
+
+# -----------------------------
+# 2. Save the printed summary as CSV
+# -----------------------------
+# Capture the print output in a string buffer
+buffer = StringIO()
+print(ds, file=buffer)
+ds_summary_str = buffer.getvalue()
+buffer.close()
+
+# Split the string into lines
+lines = ds_summary_str.splitlines()
+
+# Save lines as a CSV (one line per row)
+summary_csv_path = os.path.join(folder_path, "DS_summary.csv")
+pd.DataFrame({"Dataset_Summary": lines}).to_csv(summary_csv_path, index=False)
+
+print("Dataset summary saved as CSV:", summary_csv_path)
+
+---------------------------------------------------------
+
+Script for detailed dimension Extraction with CSV
+
+import xarray as xr
+import pandas as pd
+import os
+
+# File path
+file_path = r"C:\Users\sdeep\OneDrive\Desktop\IGCAR\DWRIGCAR-Level1A-IGCAR_OPERATIONAL-26-IGCAR_OPERATIONAL_250KM-2025-07-21-044856-ELE-21.0.nc"
+ds = xr.open_dataset(file_path)
+
+# Create a list of variable names and their dimensions
+variables_info = []
+
+for var_name in ds.data_vars:
+    var = ds[var_name]
+    variables_info.append({
+        "Variable": var_name,
+        "Dimensions": str(var.dims),
+        "Shape": str(var.shape),
+        "Data type": str(var.dtype)
+    })
+
+# Convert to a DataFrame for easy viewing
+df_vars = pd.DataFrame(variables_info)
+
+# Print all variables and dimensions
+print(df_vars)
+
+# Optional: save as CSV
+csv_path = os.path.join(os.path.dirname(file_path), "Variables_and_Dimensions.csv")
+df_vars.to_csv(csv_path, index=False)
+print("Variables and dimensions saved as CSV:", csv_path)
+
+ ------------------------------------------------
+
+Script to verify the dimensions of each variable detailly 
+
+import xarray as xr
+
+# Path to your NetCDF file
+file_path = r"C:\Users\sdeep\OneDrive\Desktop\IGCAR\DWRIGCAR-Level1A-IGCAR_OPERATIONAL-26-IGCAR_OPERATIONAL_400KM-2025-07-21-045057-ELE-2.0.nc"
+
+# Load dataset
+ds = xr.open_dataset(file_path)
+
+# Iterate through all variables
+for var_name in ds.data_vars:
+    var = ds[var_name]
+    print(f"\nVariable: {var_name}")
+    print(f"Dimensions: {var.dims}")
+    print(f"Shape: {var.shape}")
+
+    # Stack all dimensions into one for a fully expanded table
+    stacked_var = var.stack(all_dims=var.dims).reset_index('all_dims')
+
+    # Convert to a DataFrame for nice printing
+    df = stacked_var.to_dataframe(name=var_name).reset_index()
+    print(df)
+    print("-" * 100)
+
+--------------------------------------------------------------------------
+
+Script to print all variables and its values as per its dimension 
+
+import xarray as xr
+import pandas as pd
+import os
+from functools import reduce
+
+# Path to your NetCDF file
+file_path = r"C:\Users\sdeep\OneDrive\Desktop\IGCAR\DWRIGCAR-Level1A-IGCAR_OPERATIONAL-26-IGCAR_OPERATIONAL_400KM-2025-07-21-045057-ELE-2.0.nc"
+
+# Output folder and file
+output_folder = r"C:\Users\sdeep\OneDrive\Desktop\IGCAR\output"
+os.makedirs(output_folder, exist_ok=True)
+output_file = os.path.join(output_folder, "output.csv")
+
+# Load dataset
+ds = xr.open_dataset(file_path)
+
+# List to store DataFrames
+dfs = []
+
+# Iterate through all variables
+for var_name in ds.data_vars:
+    var = ds[var_name]
+    print(f"Processing variable: {var_name} ...")
+
+    # Skip scalar variables (no dimensions)
+    if len(var.dims) == 0:
+        df = pd.DataFrame({var_name: [var.values]})
+    else:
+        # Stack all dimensions
+        stacked_var = var.stack(all_dims=var.dims).reset_index('all_dims')
+        df = stacked_var.to_dataframe(name=var_name).reset_index()
+
+    dfs.append(df)
+
+
+# Function to merge two DataFrames on **common columns only**
+def merge_on_common(df1, df2):
+    # Variable columns: all columns not in common
+    common_cols = df1.columns.intersection(df2.columns).tolist()
+    # Merge on only common dimension columns
+    return pd.merge(df1, df2, on=common_cols, how='outer')
+
+
+# Merge all DataFrames
+combined_df = reduce(merge_on_common, dfs)
+
+# Save to CSV
+combined_df.to_csv(output_file, index=False)
+print(f"\nAll variables have been combined and saved to {output_file}")
+
